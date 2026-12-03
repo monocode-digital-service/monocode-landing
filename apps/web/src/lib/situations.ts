@@ -68,7 +68,7 @@ export const fronts: readonly Front[] = [
 					['pessoa', 'Aprova cada peça antes da publicação.'],
 				],
 				tags: ['agente', 'marca', 'aprovação'],
-				project: { href: '/#projeto', label: 'Ver o projeto Movvai' },
+				project: { href: '/#projeto', label: 'Ver o projeto Movvai Brands' },
 			},
 			{
 				area: 'Conhecimento',
