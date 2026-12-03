@@ -67,5 +67,25 @@ export const homeJsonLd = {
 			dateCreated: String(p.year),
 			creator: { '@id': `${site.url}/#organization` },
 		})),
+		...projects.flatMap(p =>
+			p.media.flatMap(m =>
+				m.kind === 'youtube'
+					? [
+							{
+								'@type': 'VideoObject',
+								name: p.name,
+								description: p.body,
+								thumbnailUrl: `${site.url}${m.poster}`,
+								uploadDate: m.uploadDate,
+								duration: m.duration,
+								embedUrl: `https://www.youtube.com/embed/${new URL(m.src).pathname.slice(1)}`,
+								url: m.src,
+								inLanguage: 'pt-BR',
+								publisher: { '@id': `${site.url}/#organization` },
+							},
+						]
+					: []
+			)
+		),
 	],
 }

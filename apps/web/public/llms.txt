@@ -24,7 +24,7 @@ Fundada por Vanderson Arruda, engenheiro de software há 25 anos, com passagem p
 
 ## Projeto
 
-- Movvai, para a Inctech: uma agência de marketing operada por seis agentes de IA (atendimento, estratégia, pesquisa, redação, revisão e marca), sobre uma base de conhecimento da própria marca. Toda peça mostra de qual documento saiu, recebe nota de 0 a 100 e só é publicada depois que uma pessoa aprova.
+- Movvai Brands, para a Inctech: uma agência de marketing operada por seis agentes de IA (atendimento, estratégia, pesquisa, redação, revisão e marca). Eles aprendem a voz da marca com o material que ela já tem, planejam o mês de conteúdo numa conversa e produzem as peças enquanto o time acompanha em um quadro. Cada entrega chega revisada, com nota de qualidade e a fonte de cada informação, e só vai ao ar depois que uma pessoa aprova. Vídeo: https://youtu.be/uZQ32NngWaU
 
 ## Páginas
 

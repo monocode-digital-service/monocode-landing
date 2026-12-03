@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import { CornerFrame } from '@/components/brand/corner-frame'
 import { SectionLabel } from '@/components/brand/section-label'
+import { YouTubePlayer } from '@/components/media/youtube-player'
 import { type Project as ProjectData, projects } from '@/lib/projects'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -17,7 +18,7 @@ const flow = [
 	{ title: 'Aprovação humana', icon: '/brand/icon-shield.svg', accent: true },
 ] as const
 
-// Fluxo do Movvai como slide da galeria
+// Fluxo de um agente como slide da galeria
 function FlowSlide() {
 	return (
 		<div className='flex size-full flex-col justify-center bg-hatch px-6 py-8 [background-color:var(--color-panel)] sm:px-14'>
@@ -48,15 +49,22 @@ function FlowSlide() {
 
 function Gallery({ project }: { project: ProjectData }) {
 	const [index, setIndex] = useState(0)
+	// As setas saem de cima do vídeo enquanto ele toca
+	const [playing, setPlaying] = useState(false)
 	const total = project.media.length
 	const media = project.media[index]
-	const go = (step: number) => setIndex(i => (i + step + total) % total)
-	const arrow =
-		'absolute top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full border border-lime/50 bg-ink/80 font-mono text-lg text-lime transition-colors hover:bg-ink'
+	const go = (step: number) => {
+		setPlaying(false)
+		setIndex(i => (i + step + total) % total)
+	}
+	const arrow = cn(
+		'absolute top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full border border-lime/50 bg-ink/80 font-mono text-lg text-lime transition-[background-color,opacity] hover:bg-ink',
+		playing && 'pointer-events-none opacity-0'
+	)
 
 	return (
 		<figure data-reveal='scale' className='flex w-full flex-col gap-4'>
-			<CornerFrame className='overflow-hidden bg-ink text-ink lg:aspect-[16/10]'>
+			<CornerFrame className='overflow-hidden bg-ink text-ink xl:aspect-video'>
 				{media.kind === 'flow' && <FlowSlide />}
 				{media.kind === 'image' && (
 					<Image
@@ -77,6 +85,16 @@ function Gallery({ project }: { project: ProjectData }) {
 						playsInline
 						className='size-full object-cover'
 					/>
+				)}
+				{media.kind === 'youtube' && (
+					<div className='aspect-video size-full xl:aspect-auto'>
+						<YouTubePlayer
+							key={media.src}
+							src={media.src}
+							poster={media.poster}
+							onPlayingChange={setPlaying}
+						/>
+					</div>
 				)}
 				{total > 1 && (
 					<>
